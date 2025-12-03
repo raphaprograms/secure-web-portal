@@ -17,9 +17,10 @@ const app = express()
 // ====== Middleware ======
 app.use(morgan('dev')); // logger
 app.use(express.json()); // body parser
+require('./config/passport');
 
 // ==== Routes =============
-app.use('/api/user', require('./routes/userRoutes'));
+app.use('/api/users', require('./routes/userRoutes'));
 
 // Use this route to set up the API documentation
 app.get('/', (req, res) => {
